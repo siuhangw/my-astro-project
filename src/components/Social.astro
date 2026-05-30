@@ -1,7 +1,13 @@
 ---
 const { platform, username } = Astro.props;
+const capitalizedPlatform = platform.charAt(0).toUpperCase() + platform.slice(1);
 ---
-<a href={`https://www.${platform}.com/${username}`}>{platform}</a>
+<a
+  href={`https://www.${platform}.com/${username}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`${capitalizedPlatform} profile (opens in a new tab)`}
+>{capitalizedPlatform}</a>
 
 <style>
   a {
